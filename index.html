@@ -3,148 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minha Vida em Palavras</title>
-    <!-- Importação de fonte elegante do Google Fonts -->
+    <title>Menu Mobile Compacto para Teste</title>
     <link href="fonts.googleapis.com" rel="stylesheet">
     
     <style>
-        /* CSS Integrado */
-        body {
-            font-family: 'Roboto', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-            color: #333;
-        }
+        /* CSS Otimizado para o Menu e Fluxo de Login */
 
-        .navbar {
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            /* Cor de fundo do menu: Bege Claro */
-            background-color: #fdf5e6; 
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            min-height: 70px;
-        }
-
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            /* Cor do Título: Vinho Sombreado */
-            color: rgba(101, 31, 63, 0.9); 
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            width: 50%;
-            justify-content: space-around;
-            padding: 0;
-        }
-
-        .nav-links a {
-            color: #5d4037;
-            text-decoration: none;
-            padding: 10px 15px;
-            transition: all 0.3s ease;
-            border-bottom: 2px solid transparent;
-            cursor: pointer;
-        }
-
-        .nav-links a:hover, .nav-links a.active {
-            border-bottom: 2px solid #5d4037;
-        }
-
-        /* Conteúdo das abas */
-        .tab-content {
-            padding: 20px;
-            max-width: 900px;
-            margin: 20px auto;
-            background: #fff;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-
-        [data-tab-content] {
-            display: none;
-        }
-
-        [data-tab-content].active {
-            display: block;
-        }
-
-        /* Estilo para o editor de texto e inputs */
-        .editor-window {
-            margin-top: 10px;
-            border: 1px solid #ccc;
-            padding: 10px;
-            background-color: #fafafa;
-        }
-
-        #story-editor {
-            width: 100%;
-            border: none;
-            outline: none;
-            font-family: 'Playfair Display', serif;
-            font-size: 1rem;
-            line-height: 1.6;
-            padding: 0;
-            resize: none;
-            background: transparent;
-        }
-
-        input[type="text"], button, input[type="file"] {
-            padding: 10px;
-            margin-top: 10px;
-            display: block;
-            width: 100%;
-            box-sizing: border-box;
-        }
+        /* Paleta: Bege Escuro/Bronze (#A0522D), Off-white (#f5f5dc), Marrom Profundo (#5d4037) */
+        body { font-family: 'Montserrat', sans-serif; margin: 0; padding: 0; background-color: #f5f5dc; color: #333; line-height: 1.6; }
         
-        button {
-            background-color: #5d4037;
-            color: white;
-            border: none;
-            cursor: pointer;
-            border-radius: 4px;
-        }
+        .navbar { display: flex; justify-content: space-between; align-items: center; background-color: #A0522D; box-shadow: 0 4px 8px rgba(0,0,0,0.2); padding: 0 20px; min-height: 60px; position: relative; }
         
-        button:hover {
-            opacity: 0.9;
+        .logo { 
+            font-size: 1.6rem; font-weight: 700; color: #FFFFFF;
+            text-shadow: 1px 1px 0px #FFD700, 2px 2px 0px #00000033; 
         }
 
-        .book-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #eee;
-            padding: 10px 0;
-        }
+        .nav-links ul { display: flex; list-style: none; padding: 0; margin: 0; }
+        .nav-links li a { color: #f5f5dc; text-decoration: none; padding: 15px 20px; display: block; transition: background-color 0.3s ease; border-bottom: 3px solid transparent; cursor: pointer; }
+        .nav-links li a:hover, .nav-links li a.active { background-color: #CD853F; border-bottom: 3px solid #5d4037; }
         
-        .book-item button {
-            width: auto;
-            display: inline;
-            margin: 0 5px;
-            padding: 5px 10px;
-        }
+        /* Oculta itens que só aparecem após o login */
+        .hidden-item { display: none !important; }
 
-        /* Responsividade básica */
+        /* Estilo do botão hambúrguer para mobile */
+        .toggle-button { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); display: none; flex-direction: column; justify-content: space-between; height: 21px; width: 30px; cursor: pointer; }
+        .toggle-button .bar { height: 3px; width: 100%; background-color: #f5f5dc; border-radius: 10px; }
+        
+        .tab-content-container { padding: 20px; max-width: 1000px; margin: 20px auto; }
+        [data-tab-content] { display: none; background: #ffffff; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border-radius: 15px; color: #333; }
+        [data-tab-content].active { display: block; }
+        .tab-pad { padding: 25px; } 
+
+        h1 { color: #5d4037; border-bottom: 2px solid #A0522D; padding-bottom: 10px; } 
+        
+        /* Estilos de Login/Cadastro Compactos e Arredondados */
+        .auth-form { max-width: 300px; margin: 0 auto; padding-top: 20px; } 
+        input[type="text"], input[type="password"], input[type="email"], button, .social-login button { padding: 8px 15px; margin-top: 10px; border-radius: 20px; font-size: 0.9rem; width: 100%; box-sizing: border-box; }
+        
+        .social-login button { background-color: #fff; border: 1px solid #ccc; }
+        .social-login button.google { background-color: #db4437; color: white; border-color: #db4437; }
+        .social-login button.apple { background-color: #000; color: white; border-color: #000; }
+        button { background-color: #5d4037; color: white; border: none; } 
+        .toggle-auth { color: #A0522D; cursor: pointer; text-decoration: underline; margin-top: 15px; display: block; text-align: center; }
+
+
+         /* --- Responsividade MÓBILE --- */
         @media screen and (max-width: 768px) {
-            .nav-links {
-                flex-direction: column;
-                align-items: center;
-                display: none;
+            .toggle-button { display: flex; /* Mostra o ícone de hambúrguer */ }
+            .nav-links { 
+                display: none; /* Oculta o menu por padrão */
+                width: 100%; 
+                position: absolute; top: 60px; left: 0; 
+                background-color: #A0522D; 
             }
-            .nav-links a {
-                padding: 10px;
-            }
-            .navbar {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .logo {
-                padding: 10px;
-            }
+            .nav-links.active { display: block; /* Mostra o menu quando ativo via JS */ }
+            .nav-links ul { flex-direction: column; width: 100%; }
+            .nav-links li a { padding: 10px 20px; }
+            .tab-pad { padding: 15px; }
         }
     </style>
 </head>
@@ -152,109 +68,123 @@
 
     <header>
         <nav class="navbar">
-            <!-- Título atualizado para "Minha Vida em Palavras" -->
             <div class="logo">Minha Vida em Palavras</div>
-            <ul class="nav-links">
-                <li><a data-tab-target="#home" class="active">Menu Inicial</a></li>
-                <li><a data-tab-target="#start-book">Iniciar meu Livro</a></li>
-                <li><a data-tab-target="#my-books">Meus Livros</a></li>
-                <li><a data-tab-target="#about">Sobre nós</a></li>
-            </ul>
+            <a href="#" class="toggle-button" aria-label="Abrir Menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </a>
+            <div class="nav-links">
+                <ul>
+                    <!-- Itens do menu gerenciados por JS -->
+                    <li id="nav-start-book" class="hidden-item"><a data-tab-target="#start-book">✍️ Iniciar meu Livro</a></li>
+                    <li id="nav-my-books" class="hidden-item"><a data-tab-target="#my-books">📖 Meus Livros</a></li>
+                    <li id="nav-about" class="hidden-item"><a data-tab-target="#about">👤 Sobre nós</a></li>
+                    <!-- Botão de Sair/Login -->
+                    <li id="nav-auth-logout"><a data-tab-target="#auth-page" onclick="handleLogout()">🚪 Sair</a></li>
+                </ul>
+            </div>
         </nav>
     </header>
 
-    <main class="tab-content">
-        <!-- Aba Menu Inicial (Ativa por padrão) -->
-        <div id="home" data-tab-content class="active">
-            <h1>Bem-vindo(a)!</h1>
-            <p>Você é um universo em miniatura, um mapa de experiências, sonhos e superações. Há continentes de coragem e oceanos de sentimentos dentro de você, muitos ainda inexplorados.</p>
-            <p>Não tenha medo de fazer a viagem mais importante da sua vida: a jornada para dentro de si mesmo. Descubra suas paixões secretas, reconheça suas forças e aceite suas vulnerabilidades. Esse mundo interno é a fonte da sua autenticidade.</p>
-            <p>E, ao descobrir esse mundo, não guarde o mapa apenas para si. Conte sua história.</p>
-        </div>
+    <main class="tab-content-container">
+        <!-- Aba de Autenticação (Login e Cadastro) - Ativa por padrão -->
+        <div id="auth-page" data-tab-content class="active tab-pad">
+            <div class="auth-form">
+                <div id="login-container">
+                    <h1>Login</h1>
+                    <p style="text-align: center;">Entre na sua conta para acessar suas histórias.</p>
+                    <div class="social-login">
+                        <button class="google" onclick="alert('Simulação de Login com Google.')">Entrar com Google 🚀</button>
+                        <button class="apple" onclick="alert('Simulação de Login com iCloud/Apple.')">Entrar com iCloud/Apple ☁️</button>
+                    </div>
+                    <hr>
+                    <input type="email" id="login-email" placeholder="Seu e-mail">
+                    <input type="password" id="login-password" placeholder="Sua senha">
+                    <button onclick="handleLogin()">Entrar</button>
+                    <a href="#" class="toggle-auth" onclick="toggleAuthMode(false)">Ainda não tem conta? Cadastre-se</a>
+                </div>
 
-        <!-- Aba Iniciar meu Livro -->
-        <div id="start-book" data-tab-content>
-            <h1>Iniciar novo Livro</h1>
-            <label for="book-title">Título do Livro:</label>
-            <input type="text" id="book-title" placeholder="Digite o título aqui...">
-            <div class="editor-window">
-                <textarea id="story-editor" rows="20" placeholder="Escreva sua história aqui, com linhas e margens elegantes..."></textarea>
-            </div>
-            <button onclick="saveBookDraft()">Salvar Rascunho</button>
-            <div class="upload-section">
-                <label for="cover-upload" style="margin-top: 20px;">Upload da Capa (quando finalizado):</label>
-                <input type="file" id="cover-upload" accept="image/png, image/jpeg">
-                <button onclick="finalizeBook()">Finalizar Livro e Fazer Upload</button>
-            </div>
-        </div>
-
-        <!-- Aba Meus Livros -->
-        <div id="my-books" data-tab-content>
-            <h1>Meus Livros</h1>
-            <p>Aqui estarão listados seus livros. Use as opções para gerenciar suas obras.</p>
-            <div class="book-item">
-                <span>Meu Primeiro Livro (Rascunho)</span>
-                <div>
-                    <button onclick="readBook('id1')">Ler</button>
-                    <button onclick="editBook('id1')">Editar</button>
-                    <button onclick="saveBookEdition('id1')">Salvar Edição</button>
-                    <button onclick="downloadPDF('id1')">Download PDF</button>
+                <div id="register-container" style="display: none;">
+                    <h1>Cadastro</h1>
+                    <p>Crie sua conta para começar a escrever.</p>
+                    <input type="text" id="register-name" placeholder="Seu nome">
+                    <input type="email" id="register-email" placeholder="Seu e-mail">
+                    <input type="password" id="register-password" placeholder="Crie uma senha">
+                    <button onclick="handleRegister()">Cadastrar</button>
+                    <a href="#" class="toggle-auth" onclick="toggleAuthMode(true)">Já tem conta? Fazer Login</a>
                 </div>
             </div>
         </div>
-
-        <!-- Aba Sobre Nós -->
-        <div id="about" data-tab-content>
-            <h1>Sobre Nós</h1>
-            <p><strong>Bem-vindo(a), contador de histórias!</strong> Nossa plataforma foi criada com a paixão por transformar ideias em narrativas cativantes. Acreditamos no poder da palavra escrita e queremos fornecer a você as ferramentas mais intuitivas e elegantes para que sua jornada criativa seja leve e inspiradora, do rascunho à publicação. Escreva, edite e compartilhe seu mundo conosco.</p>
-        </div>
+        
+        <!-- Placeholder para as outras abas (conteúdo mínimo para testar a navegação) -->
+        <div id="start-book" data-tab-content class="tab-pad"><h1>Iniciar meu Livro</h1><p>Conteúdo do editor de texto aqui.</p></div>
+        <div id="my-books" data-tab-content class="tab-pad"><h1>Meus Livros</h1><p>Lista de livros aqui.</p></div>
+        <div id="about" data-tab-content class="tab-pad"><h1>Sobre Nós</h1><p>Informações sobre a plataforma.</p></div>
     </main>
 
     <script>
-        // JavaScript Integrado
+        // JavaScript para gerenciar abas, menu mobile e login/logout (Otimizado)
+
         const tabs = document.querySelectorAll('[data-tab-target]');
         const tabContents = document.querySelectorAll('[data-tab-content]');
+        const navLinksContainer = document.querySelector('.nav-links');
 
+        // Lógica de navegação entre abas
         tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
+            tab.addEventListener('click', (e) => {
+                e.preventDefault();
                 const target = document.querySelector(tab.dataset.tabTarget);
-                
-                tabContents.forEach(tabContent => {
-                    tabContent.classList.remove('active');
-                });
-                tabs.forEach(t => {
-                    t.classList.remove('active');
-                });
+                // Previne navegação se o item estiver oculto (não logado)
+                if (tab.parentElement.classList.contains('hidden-item')) return; 
 
+                tabContents.forEach(c => c.classList.remove('active'));
+                tabs.forEach(t => t.classList.remove('active'));
                 target.classList.add('active');
                 tab.classList.add('active');
+                navLinksContainer.classList.remove('active'); // Fecha o menu mobile após clicar
             });
         });
 
-        // Funções de interação (simuladas com alertas)
-        function saveBookDraft() {
-            const title = document.getElementById('book-title').value;
-            alert(`Rascunho do livro "${title || 'Sem Título'}" salvo localmente.`);
+        // Lógica do menu hambúrguer
+        const toggleButton = document.querySelector('.toggle-button');
+        toggleButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            navLinksContainer.classList.toggle('active');
+        });
+
+        // Funções de Autenticação (Simuladas)
+        function toggleAuthMode(showLogin) {
+            document.getElementById('login-container').style.display = showLogin ? 'block' : 'none';
+            document.getElementById('register-container').style.display = showLogin ? 'none' : 'block';
         }
 
-        function finalizeBook() {
-            alert("Livro finalizado! (O upload real e a geração de PDF funcionam apenas com um servidor/backend).");
+        function handleLogin() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            if (email && password) {
+                alert("Login realizado! Acessando sua conta.");
+                // Mostra as abas principais no menu
+                document.querySelectorAll('.hidden-item').forEach(item => {
+                    item.classList.remove('hidden-item');
+                });
+                // Redireciona para a primeira aba de conteúdo
+                document.querySelector('[data-tab-target="#start-book"]').click();
+            } else {
+                alert("Por favor, insira e-mail e senha.");
+            }
         }
 
-        function readBook(bookId) {
-            alert(`Lendo o livro ID: ${bookId}.`);
+        function handleLogout() {
+            alert("Você saiu da sua conta.");
+            // Oculta as abas novamente
+            document.querySelectorAll('.hidden-item').forEach(item => {
+                item.classList.add('hidden-item');
+            });
+            document.querySelector('[data-tab-target="#auth-page"]').click(); // Volta para a tela de login
         }
 
-        function editBook(bookId) {
-            alert(`Editando o livro ID: ${bookId}.`);
-        }
-
-        function saveBookEdition(bookId) {
-             alert(`Edição do livro ID: ${bookId} salva.`);
-        }
-
-        function downloadPDF(bookId) {
-            alert(`Gerando PDF para download do livro ID: ${bookId}.`);
+        function handleRegister() {
+             alert("Simulação de cadastro.");
+             toggleAuthMode(true);
         }
     </script>
 </body>
